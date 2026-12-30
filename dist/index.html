@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>DataPilot AI • Analytics studio</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong
+      ><svg width="34" height="34" viewBox="0 0 36 36">
+        <rect width="36" height="36" rx="11" fill="#593bf5" />
+        <path fill="white" d="M6 21 29 7 19 30 16 21 24 13 14 19Z" /></svg
+      >DataPilot <em>AI</em></strong
+    >
+    <nav>
+      <button class="on">Overview</button><button>Data explorer</button
+      ><button>Query lab</button>
+    </nav>
+    <span class="status">●　Local session</span>
+  </header>
+  <main>
+    <section>
+      <div>
+        <small>ANALYTICS WORKSPACE</small>
+        <h1 id="title">Overview</h1>
+        <span id="meta"></span>
+      </div>
+      <div class="tools">
+        <button id="upload">↑　Import data</button
+        ><input hidden type="file" accept=".xlsx,.csv" id="file" /><button
+          class="primary"
+          id="pdf"
+        >
+          ↓　Export PDF
+        </button>
+      </div>
+    </section>
+    <form>
+      <b>✦</b
+      ><input
+        aria-label="Ask your data"
+        id="ask"
+        placeholder="Ask your data in English or Hindi…"
+        required
+      /><button class="primary">Ask AI　→</button>
+    </form>
+    <div id="ideas"></div>
+    <p role="alert" id="error"></p>
+    <div id="overview">
+      <div id="cards"></div>
+      <div class="grid">
+        <article>
+          <section>
+            <h2 id="trend"></h2>
+            <select id="mode">
+              <option>Area</option>
+              <option>Bar</option>
+            </select>
+          </section>
+          <div class="plot"><canvas id="line"></canvas></div>
+        </article>
+        <article>
+          <h2 id="mix"></h2>
+          <div class="plot"><canvas id="ring"></canvas></div>
+        </article>
+      </div>
+      <article id="insights"></article>
+    </div>
+    <article hidden id="explorer">
+      <section>
+        <h2>Cleaned data</h2>
+        <button id="reset">Restore sample</button>
+      </section>
+      <p id="audit"></p>
+      <input id="search" placeholder="Filter rows…" aria-label="Filter rows" />
+      <div id="rows"></div>
+      <button id="prev">← Previous</button> <span id="page"></span>
+      <button id="next">Next →</button>
+    </article>
+    <article hidden id="lab">
+      <small>QUERY RESULT</small>
+      <h2 id="question"></h2>
+      <pre id="sql"></pre>
+      <div id="result"></div>
+      <p>
+        Try sum, average, minimum, maximum or row count with an optional “by”
+        column. Use exact headers for custom data. Results show up to 100
+        groups.
+      </p>
+    </article>
+    <footer>
+      Processed in this browser · CSV or XLSX (first sheet) · 5 MB max · Refresh
+      clears imported data
+    </footer>
+  </main>
+  <script src="sql.js"></script>
+  <script src="app.js"></script>
+</html>
