@@ -1,0 +1,24 @@
+name: Import verified DataPilot release
+on:
+  push:
+    paths:
+      - '.github/workflows/import.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.created
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and commit project files
+        run: |
+          set -eu
+          curl -fsSL --retry 2 'https://datapilot-ai-sonu.khushi-chaur-7262.chatgpt.site/DataPilot-AI.zip' -o "$RUNNER_TEMP/project.zip"
+          echo "dfa73b67abaa28c8d215b813934244584550a96c62cfe1c75caa0214bf66917e  $RUNNER_TEMP/project.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/project.zip"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Add DataPilot AI dashboard, bilingual SQL engine, tests, screenshots and Hindi guide"
+          git push
